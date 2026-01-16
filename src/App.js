@@ -1,23 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import ProductForm from "./components/ProductForm";
+import ProductList from "./components/ProductList";
+import { useProducts } from "./hooks/useProducts";
 
 function App() {
+  const { products, addProduct, updateQuantity, removeProduct } = useProducts();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="max-w-xl mx-auto mt-10">
+      <h1 className="text-2xl font-bold mb-4">Product Management</h1>
+      <ProductForm addProduct={addProduct} />
+      <ProductList
+        products={products}
+        updateQuantity={updateQuantity}
+        removeProduct={removeProduct}
+      />
     </div>
   );
 }
